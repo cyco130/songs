@@ -1,5 +1,6 @@
 import { pages } from "@bartokjs/preact/vite";
 import preact from "@preact/preset-vite";
+import tailwindcss from "@tailwindcss/vite";
 import { vavite } from "vavite";
 import { defineConfig } from "vite";
 import { songs as rakiSongs } from "./src/raki-songs.ts";
@@ -17,6 +18,7 @@ const paths = new Set([
 export default defineConfig({
 	resolve: { tsconfigPaths: true },
 	plugins: [
+		tailwindcss(),
 		preact(),
 		pages({
 			// Every page is rendered in the browser: The lists need localStorage, and

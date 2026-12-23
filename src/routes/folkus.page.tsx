@@ -1,7 +1,7 @@
 /* eslint-disable ssr-friendly/no-dom-globals-in-react-fc */
 import { Link } from "@bartokjs/preact";
 import { useState } from "preact/hooks";
-import type { Song } from "src/songs";
+import type { Song } from "src/songs.ts";
 
 const rawSongs: Omit<Song, "slug">[] = [
 	{

@@ -13,7 +13,7 @@
 		"allowImportingTsExtensions": true,
 		"jsx": "react-jsx",
 		"jsxImportSource": "preact",
-		"baseUrl": ".",
+		"paths": { "src/*": ["./src/*"] },
 		"verbatimModuleSyntax": true,
 		"noUncheckedIndexedAccess": true,
 		"types": ["vite/client", "@bartokjs/pages/env"]

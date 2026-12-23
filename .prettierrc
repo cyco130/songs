@@ -1,5 +1,6 @@
 {
 	"plugins": ["prettier-plugin-tailwindcss"],
+	"tailwindStylesheet": "./src/global.css",
 	"trailingComma": "all",
 	"useTabs": true,
 	"overrides": [

@@ -1,4 +1,4 @@
-import type { Song } from "src/songs";
+import type { Song } from "src/songs.ts";
 
 const rawSongs: Omit<Song, "slug">[] = [
 	{

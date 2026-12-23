@@ -1,6 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(".");
+@config "../tailwind.config.js";
+
+@theme {
+	/* Tailwind 3's line heights. Tailwind 4's depend on the font size. */
+	--text-sm--line-height: 1.25rem;
+	--text-3xl--line-height: 2.25rem;
+}
 
 @font-face {
 	font-family: "Mona Sans";
@@ -15,6 +20,17 @@
 	.text-sm {
 		/* ensure minimum font size of 16px */
 		font-size: 0.9rem;
+	}
+}
+
+@layer base {
+	/* Tailwind 4 changed these two. */
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+
+	th {
+		padding: 1px;
 	}
 }
 

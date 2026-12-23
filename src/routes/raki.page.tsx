@@ -1,8 +1,8 @@
 /* eslint-disable ssr-friendly/no-dom-globals-in-react-fc */
 import { Link } from "@bartokjs/preact";
 import { useState } from "preact/hooks";
-import { songs } from "src/raki-songs";
-import type { Song } from "src/songs";
+import { songs } from "src/raki-songs.ts";
+import type { Song } from "src/songs.ts";
 
 export default function RakiPage() {
 	const [, forceUpdate] = useState({});

@@ -1,7 +1,7 @@
 import { Link } from "@bartokjs/preact";
 import { Fragment } from "preact";
-import { songs as mainSongs } from "src/songs";
-import { songs as rakiSongs } from "src/raki-songs";
+import { songs as mainSongs } from "src/songs.ts";
+import { songs as rakiSongs } from "src/raki-songs.ts";
 import type { Levels } from "../routes.gen.ts";
 
 type Level = Levels["songs--[slug].page"];
@@ -20,7 +20,7 @@ export const head: Level["head"] = ({ song }) => ({
 export default function SongPage({ set, song }: Level["props"]) {
 	if (!song) {
 		return (
-			<main className="prose p-4">
+			<main className="p-4">
 				<h1>Song not found</h1>
 				<p className="mt-8">
 					<Link prefetch="eager" className="underline" href="/">

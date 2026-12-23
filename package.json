@@ -12,25 +12,24 @@
     "test:unit": "vitest run",
     "test:typecheck": "tsc -p tsconfig.json --noEmit",
     "test:format": "prettier --check --ignore-unknown src",
-    "test:lint": "eslint . --ignore-pattern dist"
+    "test:lint": "eslint ."
   },
   "devDependencies": {
-    "@cyco130/eslint-config": "^3.9.4",
+    "@cyco130/eslint-config": "^9.0.4",
     "@preact/preset-vite": "^2.10.6",
-    "@tailwindcss/typography": "^0.5.14",
-    "@types/node": "^22.20.8",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "postcss": "^8.4.41",
-    "prettier": "^3.3.2",
-    "prettier-plugin-tailwindcss": "^0.6.6",
-    "tailwindcss": "^3.4.10",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
-    "typescript": "^5.4.5",
+    "typescript": "^6.0.3",
     "vavite": "^7.0.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
-    "wrangler": "^3.73.0"
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@bartokjs/pages": "0.1.1",

@@ -1,7 +1,7 @@
 /* eslint-disable ssr-friendly/no-dom-globals-in-react-fc */
 import { Link } from "@bartokjs/preact";
 import { useState } from "preact/hooks";
-import { songs, type Song } from "src/songs";
+import { songs, type Song } from "src/songs.ts";
 
 export default function HomePage() {
 	const [, forceUpdate] = useState({});
