@@ -12,8 +12,6 @@ const paths = new Set([
 	"/folkus",
 	"/raki",
 	...[...mainSongs, ...rakiSongs].map((song) => `/songs/${song.slug}`),
-	// Written as `404.html`. The catch-all page is what's at this path.
-	"/404",
 ]);
 
 export default defineConfig({
@@ -24,7 +22,8 @@ export default defineConfig({
 			// Every page is rendered in the browser: The lists need localStorage, and
 			// a song needs the query string, which a prerendered file can't know.
 			mode: () => "client",
-			prerender: [...paths],
+			// `notFound` writes `404.html` from the catch-all page.
+			prerender: { paths: [...paths], notFound: true },
 		}),
 		vavite(),
 	],

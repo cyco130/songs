@@ -16,7 +16,7 @@
 		"baseUrl": ".",
 		"verbatimModuleSyntax": true,
 		"noUncheckedIndexedAccess": true,
-		"types": ["node", "vite/client", "@bartokjs/pages/env"]
+		"types": ["vite/client", "@bartokjs/pages/env"]
 	},
 	"exclude": ["node_modules", "dist"]
 }

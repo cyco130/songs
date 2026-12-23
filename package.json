@@ -33,9 +33,9 @@
     "wrangler": "^3.73.0"
   },
   "dependencies": {
-    "@bartokjs/pages": "0.1.0",
-    "@bartokjs/preact": "0.1.0",
-    "bartokjs": "0.1.0",
+    "@bartokjs/pages": "0.1.1",
+    "@bartokjs/preact": "0.1.1",
+    "bartokjs": "0.1.1",
     "preact": "^11.3.0"
   }
 }

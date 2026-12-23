@@ -13,13 +13,12 @@ export function clientLoad({ params: { slug }, url }: Level["client"]) {
 	return { set, song: songs.find((song) => song.slug === slug) };
 }
 
-export const head: Level["head"] = (props) => ({
-	title: `${"song" in props && props.song ? props.song.title : "Song not found"} - Songs`,
+export const head: Level["head"] = ({ song }) => ({
+	title: `${song ? song.title : "Song not found"} - Songs`,
 });
 
-export default function SongPage(props: Level["props"]) {
-	// The type allows for a page that the server renders without `clientLoad`.
-	if (!("song" in props) || !props.song) {
+export default function SongPage({ set, song }: Level["props"]) {
+	if (!song) {
 		return (
 			<main className="prose p-4">
 				<h1>Song not found</h1>
@@ -31,8 +30,6 @@ export default function SongPage(props: Level["props"]) {
 			</main>
 		);
 	}
-
-	const { set, song } = props;
 
 	const maxLineLength = Math.max(
 		...song.chords.flatMap((section) =>

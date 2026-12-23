@@ -4,6 +4,7 @@
 import { chain, plugin, type PathParams } from "bartokjs";
 import {
 	page,
+	reserved,
 	type ClientLoadContext,
 	type CtxOf,
 	type DataOf,
@@ -58,7 +59,7 @@ export interface Levels {
 	};
 	"songs--[slug].page": {
 		ctx: CtxOf<typeof base> & { params: PathParams<"/songs/{slug}"> };
-		props: Levels["layout"]["props"] & ({} | DataOf<typeof p3.clientLoad>);
+		props: Levels["layout"]["props"] & DataOf<typeof p3.clientLoad>;
 		client: ClientLoadContext<PathParams<"/songs/{slug}">, {}, {}>;
 		head: HeadOf<Levels["songs--[slug].page"]["props"], PathParams<"/songs/{slug}">>;
 	};
@@ -71,6 +72,7 @@ export interface Levels {
 
 /** The pages' routes, for the server. */
 export const pages = plugin()
+	.use(reserved())
 	.use(
 		page({
 			pattern: "/",
