@@ -20,7 +20,7 @@ export const head: Level["head"] = ({ song }) => ({
 export default function SongPage({ set, song }: Level["props"]) {
 	if (!song) {
 		return (
-			<main className="p-4">
+			<main className="prose p-4">
 				<h1>Song not found</h1>
 				<p className="mt-8">
 					<Link prefetch="eager" className="underline" href="/">

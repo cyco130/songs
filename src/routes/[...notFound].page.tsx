@@ -7,7 +7,7 @@ export const head: HeadOf = { title: "Not found - Songs" };
 
 export default function NotFoundPage() {
 	return (
-		<main className="p-4">
+		<main className="prose p-4">
 			<h1>Not found</h1>
 			<p className="mt-8">
 				<Link prefetch="eager" className="underline" href="/">
