@@ -1,6 +1,6 @@
 /* eslint-disable ssr-friendly/no-dom-globals-in-react-fc */
-import { Link } from "rakkasjs";
-import { useState } from "react";
+import { Link } from "@bartokjs/preact";
+import { useState } from "preact/hooks";
 import { songs, type Song } from "src/songs";
 
 export default function HomePage() {
@@ -42,7 +42,7 @@ function SongItem({ song }: { song: Song }) {
 				type="checkbox"
 				checked={checked}
 				onChange={(e) => {
-					if (e.target.checked) {
+					if (e.currentTarget.checked) {
 						localStorage.setItem(`song/${song.slug}`, "true");
 					} else {
 						localStorage.removeItem(`song/${song.slug}`);
@@ -52,7 +52,6 @@ function SongItem({ song }: { song: Song }) {
 			/>{" "}
 			<Link
 				prefetch="eager"
-				preload="eager"
 				href={`/songs/${song.slug}`}
 				className={checked ? "line-through" : "no-underline"}
 			>

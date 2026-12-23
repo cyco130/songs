@@ -3,7 +3,7 @@ export interface Song {
 	originalTitle?: string;
 	link?: string;
 	slug: string;
-	key: Note | `${Note} ${Mode}`;
+	key: Note | `${Note} ${Mode}` | `${Note} - ${Mode} on ${Note}`;
 	chords: Section[];
 }
 

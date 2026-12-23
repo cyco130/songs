@@ -1,10 +1,31 @@
+import { pages } from "@bartokjs/preact/vite";
+import preact from "@preact/preset-vite";
+import { vavite } from "vavite";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
-import react from "@vitejs/plugin-react";
-import rakkas from "rakkasjs/vite-plugin";
+import { songs as rakiSongs } from "./src/raki-songs.ts";
+import { songs as mainSongs } from "./src/songs.ts";
 
-process.env.RAKKAS_DEFAULT_APP_TITLE = "Songs";
+// The build writes these paths as files and doesn't follow links, so a new
+// page has to be added here. A new song doesn't.
+const paths = new Set([
+	"/",
+	"/folkus",
+	"/raki",
+	...[...mainSongs, ...rakiSongs].map((song) => `/songs/${song.slug}`),
+	// Written as `404.html`. The catch-all page is what's at this path.
+	"/404",
+]);
 
 export default defineConfig({
-	plugins: [tsconfigPaths(), react(), rakkas({ prerender: true })],
+	resolve: { tsconfigPaths: true },
+	plugins: [
+		preact(),
+		pages({
+			// Every page is rendered in the browser: The lists need localStorage, and
+			// a song needs the query string, which a prerendered file can't know.
+			mode: () => "client",
+			prerender: [...paths],
+		}),
+		vavite(),
+	],
 });

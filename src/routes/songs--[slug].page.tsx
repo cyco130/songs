@@ -1,28 +1,38 @@
-import { Head, Link, ResponseHeaders, type Page } from "rakkasjs";
-import { Fragment } from "react/jsx-runtime";
+import { Link } from "@bartokjs/preact";
+import { Fragment } from "preact";
 import { songs as mainSongs } from "src/songs";
 import { songs as rakiSongs } from "src/raki-songs";
+import type { Levels } from "../routes.gen.ts";
 
-const SongPage: Page<{ slug: string }> = ({ params: { slug }, url }) => {
+type Level = Levels["songs--[slug].page"];
+
+export function clientLoad({ params: { slug }, url }: Level["client"]) {
 	const set = url.searchParams.get("set") ?? "";
 	const songs = set === "raki" ? rakiSongs : mainSongs;
 
-	const song = songs.find((song) => song.slug === slug);
+	return { set, song: songs.find((song) => song.slug === slug) };
+}
 
-	if (!song) {
+export const head: Level["head"] = (props) => ({
+	title: `${"song" in props && props.song ? props.song.title : "Song not found"} - Songs`,
+});
+
+export default function SongPage(props: Level["props"]) {
+	// The type allows for a page that the server renders without `clientLoad`.
+	if (!("song" in props) || !props.song) {
 		return (
 			<main className="prose p-4">
-				<Head title="Song not found - Songs" />
-				<ResponseHeaders status={404} />
 				<h1>Song not found</h1>
 				<p className="mt-8">
-					<Link className="underline" href="/">
+					<Link prefetch="eager" className="underline" href="/">
 						Back to songs
 					</Link>
 				</p>
 			</main>
 		);
 	}
+
+	const { set, song } = props;
 
 	const maxLineLength = Math.max(
 		...song.chords.flatMap((section) =>
@@ -32,7 +42,6 @@ const SongPage: Page<{ slug: string }> = ({ params: { slug }, url }) => {
 
 	return (
 		<main className="p-4">
-			<Head title={`${song.title} - Songs`} />
 			<h1 className="pb-4 text-3xl">
 				{song.title}
 				<br />
@@ -72,13 +81,11 @@ const SongPage: Page<{ slug: string }> = ({ params: { slug }, url }) => {
 			</table>
 
 			<p className="mt-8">
-				<Link className="underline" href={"/" + set}>
+				<Link prefetch="eager" className="underline" href={"/" + set}>
 					Back to{" "}
 					{set ? `${set[0]!.toUpperCase() + set.slice(1)} setlist` : "songs"}
 				</Link>
 			</p>
 		</main>
 	);
-};
-
-export default SongPage;
+}
