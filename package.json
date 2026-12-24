@@ -5,10 +5,10 @@
   "packageManager": "pnpm@10.20.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --app",
-    "start": "wrangler pages dev dist/client",
+    "build": "vite build",
+    "start": "wrangler pages dev dist",
     "format": "prettier --write --ignore-unknown src",
-    "deploy": "pnpm build && wrangler pages deploy dist/client",
+    "deploy": "pnpm build && wrangler pages deploy dist",
     "test": "pnpm run /^test:/",
     "test:unit": "vitest run",
     "test:typecheck": "tsc -p tsconfig.json --noEmit",
@@ -27,15 +27,14 @@
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^6.0.3",
-    "vavite": "^7.0.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "@bartokjs/pages": "0.1.1",
-    "@bartokjs/preact": "0.1.1",
-    "bartokjs": "0.1.1",
+    "@bartokjs/pages": "0.4.0",
+    "@bartokjs/preact": "0.4.0",
+    "bartokjs": "0.4.0",
     "preact": "^11.3.0"
   }
 }

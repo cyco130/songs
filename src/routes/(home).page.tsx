@@ -51,7 +51,6 @@ function SongItem({ song }: { song: Song }) {
 				}}
 			/>{" "}
 			<Link
-				prefetch="eager"
 				href={`/songs/${song.slug}`}
 				className={checked ? "line-through" : "no-underline"}
 			>

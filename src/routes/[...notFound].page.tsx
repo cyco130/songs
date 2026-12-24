@@ -10,7 +10,7 @@ export default function NotFoundPage() {
 		<main className="prose p-4">
 			<h1>Not found</h1>
 			<p className="mt-8">
-				<Link prefetch="eager" className="underline" href="/">
+				<Link className="underline" href="/">
 					Back to songs
 				</Link>
 			</p>

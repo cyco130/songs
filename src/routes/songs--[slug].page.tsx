@@ -23,7 +23,7 @@ export default function SongPage({ set, song }: Level["props"]) {
 			<main className="prose p-4">
 				<h1>Song not found</h1>
 				<p className="mt-8">
-					<Link prefetch="eager" className="underline" href="/">
+					<Link className="underline" href="/">
 						Back to songs
 					</Link>
 				</p>
@@ -78,7 +78,7 @@ export default function SongPage({ set, song }: Level["props"]) {
 			</table>
 
 			<p className="mt-8">
-				<Link prefetch="eager" className="underline" href={"/" + set}>
+				<Link className="underline" href={"/" + set}>
 					Back to{" "}
 					{set ? `${set[0]!.toUpperCase() + set.slice(1)} setlist` : "songs"}
 				</Link>

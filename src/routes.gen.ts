@@ -22,15 +22,6 @@ import type * as p4 from "./routes/[...notFound].page.tsx";
 // the levels around it.
 const base = chain();
 
-// The assets that a document needs for the browser's entry and each level.
-const entry = () => import("./entry.client.tsx?assets");
-const al0 = () => import("./routes/layout.tsx?assets");
-const ap0 = () => import("./routes/(home).page.tsx?assets");
-const ap1 = () => import("./routes/folkus.page.tsx?assets");
-const ap2 = () => import("./routes/raki.page.tsx?assets");
-const ap3 = () => import("./routes/songs--[slug].page.tsx?assets");
-const ap4 = () => import("./routes/[...notFound].page.tsx?assets");
-
 /**
  * The types of each page and layout: the context of its before-load and of
  * its load, its component's props, and its `head`.
@@ -80,7 +71,6 @@ export const pages = plugin()
 			renderer: r0,
 			layouts: [l0],
 			page: () => import("./routes/(home).page.tsx"),
-			assets: [entry, al0, ap0],
 			data: false,
 			mode: "client",
 		}),
@@ -92,7 +82,6 @@ export const pages = plugin()
 			renderer: r0,
 			layouts: [l0],
 			page: () => import("./routes/folkus.page.tsx"),
-			assets: [entry, al0, ap1],
 			data: false,
 			mode: "client",
 		}),
@@ -104,7 +93,6 @@ export const pages = plugin()
 			renderer: r0,
 			layouts: [l0],
 			page: () => import("./routes/raki.page.tsx"),
-			assets: [entry, al0, ap2],
 			data: false,
 			mode: "client",
 		}),
@@ -116,7 +104,6 @@ export const pages = plugin()
 			renderer: r0,
 			layouts: [l0],
 			page: () => import("./routes/songs--[slug].page.tsx"),
-			assets: [entry, al0, ap3],
 			data: false,
 			mode: "client",
 		}),
@@ -128,7 +115,6 @@ export const pages = plugin()
 			renderer: r0,
 			layouts: [l0],
 			page: () => import("./routes/[...notFound].page.tsx"),
-			assets: [entry, al0, ap4],
 			data: false,
 			mode: "client",
 		}),
